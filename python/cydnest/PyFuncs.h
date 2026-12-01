@@ -154,6 +154,7 @@ double py_log_likelihood(const void *params)
     return -INFINITY;
   }
   
+  Py_DECREF(result);
   return log_like;
 }
 
@@ -186,6 +187,7 @@ double py_log_likelihood_initial(const void *params)
     return -INFINITY;
   }
   
+  Py_DECREF(result);
   return log_like;
 }
 
@@ -216,6 +218,8 @@ void py_accept_action()
     exit(0);
     return;
   }
+
+  Py_DECREF(result);
   return;
 }
 
@@ -229,6 +233,8 @@ void py_kill_action(int i, int i_copy)
     exit(0);
     return;
   }
+
+  Py_DECREF(result);
   return;
 }
 #endif

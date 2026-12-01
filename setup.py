@@ -60,7 +60,7 @@ if os.name == 'nt':  # Windows, assumming MSVC compiler
   link_args = []
 elif os.name == 'posix':  # UNIX, assumming GCC compiler
   libraries = ['m', 'c',] + mpiconf['libraries']
-  compiler_args = ['-O3', '-ffast-math', '-std=c11'] 
+  compiler_args = ['-O3', '-march=native', '-mtune=native', '-ffast-math', '-std=c11'] 
   link_args = []
 
 try:

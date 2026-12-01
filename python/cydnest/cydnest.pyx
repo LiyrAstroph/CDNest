@@ -221,7 +221,7 @@ cdef class sampler:
     
     return
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     cdef int i
     for i in range(11):
       PyMem_Free(self.argv[i])
