@@ -66,8 +66,11 @@ void py_from_prior(void *params)
   
   // Parse that return value as a numpy array.
   PyObject* rarray = PyArray_FROM_OTF(result, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY);
-  if (result == NULL || (int)PyArray_NDIM((PyArrayObject *)rarray) != 1) 
+  if (rarray == NULL || PyErr_Occurred() != NULL ||
+      (int)PyArray_NDIM((PyArrayObject *)rarray) != 1 ||
+      (int)PyArray_DIM((PyArrayObject *)rarray, 0) != size_) 
   {
+    PyErr_Print();
     Py_DECREF(result);
     Py_XDECREF(rarray);
     exit(0);
