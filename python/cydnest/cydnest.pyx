@@ -164,32 +164,32 @@ cdef class sampler:
       self.argv[i] = <char *>PyMem_Malloc(200*sizeof(char))
     
     self.argc = 0
-    self.argv[self.argc] = 'dnest'
+    strcpy(self.argv[self.argc], b'dnest')
     self.argc += 1
-    self.argv[self.argc] = '-s'
+    strcpy(self.argv[self.argc], b'-s')
     self.argc += 1
     strcpy(self.argv[self.argc], self.sample_dir)
     strcat(self.argv[self.argc], '/restart_dnest.txt')
     self.argc += 1
-    self.argv[self.argc] = '-g'
+    strcpy(self.argv[self.argc], b'-g')
     self.argc += 1
     strcpy(self.argv[self.argc], self.sample_tag)
     self.argc += 1
-    self.argv[self.argc] = '-x'
+    strcpy(self.argv[self.argc], b'-x')
     self.argc += 1
     strcpy(self.argv[self.argc], self.sample_postfix)
     self.argc += 1
     if self.flag_limits:
-      self.argv[self.argc] = '-l'
+      strcpy(self.argv[self.argc], b'-l')
       self.argc += 1
     
     if self.flag_plateau:
-      self.argv[self.argc] = '-a'
+      strcpy(self.argv[self.argc], b'-a')
       self.argc += 1
     
     if compression != None:
       if isinstance(compression, float):
-        self.argv[self.argc] = '-m'
+        strcpy(self.argv[self.argc], b'-m')
         self.argc += 1
         cstr = "%f"%(compression)
         strcpy(self.argv[self.argc], cstr.encode("UTF-8")) 
@@ -223,7 +223,7 @@ cdef class sampler:
   
   def __dealloc__(self):
     cdef int i
-    for i in range(11):
+    for i in range(14):
       PyMem_Free(self.argv[i])
     PyMem_Free(self.argv)
 
@@ -308,10 +308,10 @@ cdef class sampler:
 
     the value of evidence is reuturned 
     """
-    self.argv[self.argc] = '-p'
+    strcpy(self.argv[self.argc], b'-p')
     self.argc += 1
 
-    self.argv[self.argc] = '-t'
+    strcpy(self.argv[self.argc], b'-t')
     self.argc += 1
     
     cstr = str(temperature)
@@ -330,7 +330,7 @@ cdef class sampler:
     """
     restart running
     """
-    self.argv[self.argc] = '-r'
+    strcpy(self.argv[self.argc], b'-r')
     self.argc += 1
     strcpy(self.argv[self.argc], restart_file.encode('UTF-8'))
     self.argc += 1
