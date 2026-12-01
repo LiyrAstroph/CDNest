@@ -74,6 +74,7 @@ cdef class sampler:
   cdef int rank, size
   cdef DNestOptions *options
   cdef bint flag_limits, flag_plateau
+  cdef object model               # keep model alive (py_self_ borrows it)
     
   def __cinit__(self, model, sample_dir="./", sample_tag="", sample_postfix="", 
                 num_particles=1, thread_steps_factor = 10, 
@@ -148,6 +149,7 @@ cdef class sampler:
       self.save_options_file()
     
     # setup functions from model
+    self.model = model            # keep a strong reference for the C callbacks
     set_py_self(model)
     set_size_(model.num_params)
 
@@ -295,6 +297,8 @@ cdef class sampler:
 
     the value of evidence is returned.
     """
+    set_py_self(self.model)
+    set_size_(self.num_params)
     # make options_file empty, so as to use self.options
     strcpy(self.options_file, "")
     logz = dnest(self.argc, self.argv, self.fptrset, self.num_params, 
@@ -318,6 +322,9 @@ cdef class sampler:
     strcpy(self.argv[self.argc], cstr.encode('UTF-8'))
     self.argc += 1
 
+    set_py_self(self.model)
+    set_size_(self.num_params)
+
     strcpy(self.options_file, "")
     logz = dnest(self.argc, self.argv, self.fptrset, self.num_params, 
                  self.param_range, self.prior_type, self.prior_info, 
@@ -340,7 +347,10 @@ cdef class sampler:
       self.options.max_num_levels = max_num_levels
     if ptol:
       self.options.max_ptol = ptol
-
+    
+    set_py_self(self.model)
+    set_size_(self.num_params)
+    
     strcpy(self.options_file, "")
     logz = dnest(self.argc, self.argv, self.fptrset, self.num_params, 
                  self.param_range, self.prior_type, self.prior_info, 

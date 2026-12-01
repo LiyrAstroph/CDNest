@@ -17,11 +17,13 @@
 #include <string.h>
 #include <numpy/arrayobject.h>
 
-PyObject* py_self_;
+PyObject* py_self_ = NULL;
 int size_;
 
 void set_py_self(PyObject* py_self) 
 { 
+  Py_XINCREF(py_self);
+  Py_XDECREF(py_self_);
   py_self_ = py_self; 
   return;
 }
