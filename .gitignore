@@ -38,6 +38,6 @@ docs/*
 !docs/_static/
 !docs/_static/*.jpg
 !.gitignore
-!readthedocs.yaml
+!.readthedocs.yaml
 !pyproject.toml
 !docs/requirements.txt
